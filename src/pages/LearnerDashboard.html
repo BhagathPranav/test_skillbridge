@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Bridge - Learner Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        nav ul li a i {
+            margin-right: 8px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            background: linear-gradient(rgba(67, 97, 238, 0.05), rgba(63, 55, 201, 0.05));
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--gray);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--light-gray);
+            color: var(--primary);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: var(--light-gray);
+            color: var(--primary);
+        }
+
+        .sidebar-menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Content Area */
+        .content-area {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            min-height: 500px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .section-title h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .section-title a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Domain Browser Styles */
+        .domains-section {
+            margin-bottom: 3rem;
+        }
+
+        .domains-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .domain-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .domain-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-color: var(--accent);
+        }
+
+        .domain-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .domain-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.2rem;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .domain-card:hover .domain-icon {
+            transform: scale(1.1);
+        }
+
+        .domain-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .domain-description {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            flex-grow: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .domain-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--light-gray);
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Domain-specific colors */
+        .domain-all {
+            --domain-color: var(--primary);
+        }
+
+        .domain-creative {
+            --domain-color: #ff6b6b;
+        }
+
+        .domain-tech {
+            --domain-color: #4ecdc4;
+        }
+
+        .domain-sports {
+            --domain-color: #45b7d1;
+        }
+
+        .domain-life {
+            --domain-color: #96ceb4;
+        }
+
+        .domain-all::before {
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+        }
+
+        .domain-creative::before {
+            background: var(--domain-color);
+        }
+
+        .domain-tech::before {
+            background: var(--domain-color);
+        }
+
+        .domain-sports::before {
+            background: var(--domain-color);
+        }
+
+        .domain-life::before {
+            background: var(--domain-color);
+        }
+
+        .domain-all .domain-icon {
+            color: var(--primary);
+        }
+
+        .domain-creative .domain-icon {
+            color: var(--domain-color);
+        }
+
+        .domain-tech .domain-icon {
+            color: var(--domain-color);
+        }
+
+        .domain-sports .domain-icon {
+            color: var(--domain-color);
+        }
+
+        .domain-life .domain-icon {
+            color: var(--domain-color);
+        }
+
+        /* Domain filter section */
+        .domain-filters {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .domain-filter {
+            padding: 0.6rem 1.2rem;
+            background: var(--light);
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-size: 0.9rem;
+        }
+
+        .domain-filter:hover,
+        .domain-filter.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+     
+
+        /* Mentors Grid */
+        .mentors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .mentor-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .mentor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .mentor-header-sm {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .mentor-avatar-sm {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+        }
+
+        .mentor-details h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .mentor-details p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .mentor-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 1.5rem 1rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .mentor-bio-sm {
+            padding: 0 1.5rem 1.5rem;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        .mentor-tags {
+            display: flex;
+            padding: 0 1.5rem 1.5rem;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            padding: 0.3rem 0.8rem;
+            background: var(--light-gray);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .tag.formal {
+            background: #e0f7fa;
+            color: #006064;
+        }
+
+        .tag.wellness {
+            background: #f3e5f5;
+            color: #4a148c;
+        }
+
+        .tag.features {
+            background: #e8f5e9;
+            color: #1b5e20;
+        }
+
+        /* Page Content */
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .page-title {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .page-description {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .page-description h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .connection-requests {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .mentors-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .domains-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .domain-filters {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-hands-helping"></i>
+                    Skill Bridge - Learner
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="discover"><i class="fas fa-compass"></i> Discover</a></li>
+                        <li><a href="#" class="nav-link" data-page="mentors"><i class="fas fa-user-friends"></i> My Mentors</a></li>
+                        <li><a href="#" class="nav-link" data-page="bookings"><i class="fas fa-calendar-alt"></i> Bookings</a></li>
+                        <li><a href="#" class="nav-link" data-page="messages"><i class="fas fa-comments"></i> Messages</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Featured Mentors</h1>
+            <p>Top-rated experts ready to guide you on your learning journey</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>Learner Dashboard</h3>
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="sidebar-link active" data-page="discover"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="#" class="sidebar-link" data-page="mentors"><i class="fas fa-user-friends"></i> My Mentors</a></li>
+                    <li><a href="#" class="sidebar-link" data-page="bookings"><i class="fas fa-calendar-alt"></i> My Bookings</a></li>
+                    <li><a href="#" class="sidebar-link" data-page="messages"><i class="fas fa-comments"></i> Messages</a></li>
+                    <li><a href="#" class="sidebar-link" data-page="progress"><i class="fas fa-chart-line"></i> Progress Tracking</a></li>
+                    <li><a href="#" class="sidebar-link" data-page="resources"><i class="fas fa-book"></i> Learning Resources</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <!-- Discover Page (Default) -->
+                <div id="discover-page" class="page-content active">
+                    <div class="page-description">
+                        <h3>Discover New Mentors</h3>
+                        <p>Browse our curated list of expert mentors across various fields. Find the perfect guide for your learning journey based on your interests, goals, and skill level.</p>
+                    </div>
+
+                    <!-- Browse by Domain Section -->
+                    <div class="domains-section">
+                        <div class="section-title">
+                            <h2>Browse by Domain</h2>
+                            <a href="#">View All Domains</a>
+                        </div>
+                        
+                        <div class="domain-filters">
+                            <div class="domain-filter active" data-domain="all">All Domains</div>
+                            <div class="domain-filter" data-domain="creative">Creative Arts</div>
+                            <div class="domain-filter" data-domain="tech">Technology</div>
+                            <div class="domain-filter" data-domain="sports">Sports & Games</div>
+                            <div class="domain-filter" data-domain="life">Life Skills</div>
+                        </div>
+                        
+                        <div class="domains-container">
+                            <!-- All Mentors Card -->
+                            <div class="domain-card domain-all" data-domain="all">
+                                <span class="domain-icon">👥</span>
+                                <h3 class="domain-name">All Mentors</h3>
+                                <p class="domain-description">Browse through our complete collection of mentors across all domains and specialties.</p>
+                                <div class="domain-stats">
+                                    <span>500+ Mentors</span>
+                                    <span>All Fields</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Creative Arts Card -->
+                            <div class="domain-card domain-creative" data-domain="creative">
+                                <span class="domain-icon">🎨</span>
+                                <h3 class="domain-name">Creative Arts</h3>
+                                <p class="domain-description">Discover mentors in visual arts, music, writing, design, and other creative fields.</p>
+                                <div class="domain-stats">
+                                    <span>85 Mentors</span>
+                                    <span>12 Specialties</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Technology Card -->
+                            <div class="domain-card domain-tech" data-domain="tech">
+                                <span class="domain-icon">💻</span>
+                                <h3 class="domain-name">Technology</h3>
+                                <p class="domain-description">Connect with tech experts in programming, AI, web development, and emerging technologies.</p>
+                                <div class="domain-stats">
+                                    <span>210 Mentors</span>
+                                    <span>15 Specialties</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Sports & Games Card -->
+                            <div class="domain-card domain-sports" data-domain="sports">
+                                <span class="domain-icon">⚽</span>
+                                <h3 class="domain-name">Sports & Games</h3>
+                                <p class="domain-description">Learn from athletes, coaches, and gaming professionals across various sports and games.</p>
+                                <div class="domain-stats">
+                                    <span>95 Mentors</span>
+                                    <span>8 Specialties</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Life Skills Card -->
+                            <div class="domain-card domain-life" data-domain="life">
+                                <span class="domain-icon">🌱</span>
+                                <h3 class="domain-name">Life Skills</h3>
+                                <p class="domain-description">Develop essential life skills with mentors in communication, finance, wellness, and more.</p>
+                                <div class="domain-stats">
+                                    <span>110 Mentors</span>
+                                    <span>10 Specialties</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Connection Requests -->
+                    <div class="section-title">
+                        <h2>Your Connection Requests 💬</h2>
+                    </div>
+                    
+                    <div class="connection-requests">
+                        <div class="connection-request">
+                            <div class="mentor-header">
+                                <div class="mentor-avatar">SC</div>
+                                <div class="mentor-info">
+                                    <h4>Dr. Sarah Chen</h4>
+                                    <p>AI Research Scientist</p>
+                                    <span class="request-status">pending</span>
+                                </div>
+                            </div>
+                            <div class="mentor-bio">
+                                Dr. Chen found your profile interesting based on your interest in machine learning and would like to offer guidance on your learning path.
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-success">Accept</button>
+                                <button class="btn btn-danger">Decline</button>
+                            </div>
+                        </div>
+
+                        <div class="connection-request">
+                            <div class="mentor-header">
+                                <div class="mentor-avatar">ED</div>
+                                <div class="mentor-info">
+                                    <h4>Emily Davis</h4>
+                                    <p>Yoga Instructor</p>
+                                    <span class="request-status">pending</span>
+                                </div>
+                            </div>
+                            <div class="mentor-bio">
+                                Noticed your interest in wellness and mindfulness. Would like to help you develop a personalized yoga practice.
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-success">Accept</button>
+                                <button class="btn btn-danger">Decline</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Available Mentors -->
+                    <div class="section-title">
+                        <h2>Available Mentors</h2>
+                        <a href="#">View All</a>
+                    </div>
+                    
+                    <div class="mentors-grid">
+                        <!-- Mentor 1 -->
+                        <div class="mentor-card">
+                            <div class="mentor-header-sm">
+                                <div class="mentor-avatar-sm">SC</div>
+                                <div class="mentor-details">
+                                    <h4>Dr. Sarah Chen</h4>
+                                    <p>AI Research Scientist</p>
+                                </div>
+                            </div>
+                            <div class="mentor-stats">
+                                <span><i class="fas fa-users"></i> 224 students</span>
+                                <span><i class="fas fa-star"></i> 4.9</span>
+                            </div>
+                            <div class="mentor-bio-sm">
+                                Making AI accessible to everyone. Former Google AI researcher with 10+ years of experience.
+                            </div>
+                            <div class="mentor-tags">
+                                <span class="tag formal">AI & TECH</span>
+                            </div>
+                        </div>
+
+                        <!-- Mentor 2 -->
+                        <div class="mentor-card">
+                            <div class="mentor-header-sm">
+                                <div class="mentor-avatar-sm">ED</div>
+                                <div class="mentor-details">
+                                    <h4>Emily Davis</h4>
+                                    <p>Yoga Instructor</p>
+                                </div>
+                            </div>
+                            <div class="mentor-stats">
+                                <span><i class="fas fa-users"></i> 278 students</span>
+                                <span><i class="fas fa-star"></i> 4.9</span>
+                            </div>
+                            <div class="mentor-bio-sm">
+                                Certified yoga teacher specializing in mindfulness and stress management techniques.
+                            </div>
+                            <div class="mentor-tags">
+                                <span class="tag wellness">WELLNESS</span>
+                            </div>
+                        </div>
+
+                        <!-- Mentor 3 -->
+                        <div class="mentor-card">
+                            <div class="mentor-header-sm">
+                                <div class="mentor-avatar-sm">AT</div>
+                                <div class="mentor-details">
+                                    <h4>Alex Thompson</h4>
+                                    <p>Chess Grandmaster</p>
+                                </div>
+                            </div>
+                            <div class="mentor-stats">
+                                <span><i class="fas fa-users"></i> 156 students</span>
+                                <span><i class="fas fa-star"></i> 5.0</span>
+                            </div>
+                            <div class="mentor-bio-sm">
+                                National champion with 15+ years teaching experience. Let's master chess together!
+                            </div>
+                            <div class="mentor-tags">
+                                <span class="tag features">STRATEGY</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Mentors Page -->
+                <div id="mentors-page" class="page-content">
+                    <h2 class="page-title">My Mentors</h2>
+                    <div class="page-description">
+                        <h3>Your Mentor Connections</h3>
+                        <p>Manage your relationships with mentors you're currently working with.</p>
+                    </div>
+                    <!-- Add mentor connection content here -->
+                </div>
+
+                <!-- Bookings Page -->
+                <div id="bookings-page" class="page-content">
+                    <h2 class="page-title">My Bookings</h2>
+                    <div class="page-description">
+                        <h3>Your Scheduled Sessions</h3>
+                        <p>View and manage all your upcoming mentoring sessions.</p>
+                    </div>
+                    <!-- Add bookings content here -->
+                </div>
+
+                <!-- Messages Page -->
+                <div id="messages-page" class="page-content">
+                    <h2 class="page-title">Messages</h2>
+                    <div class="page-description">
+                        <h3>Communicate with Mentors</h3>
+                        <p>Send and receive messages with your mentors.</p>
+                    </div>
+                    <!-- Add messages content here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Skill Bridge</h4>
+                    <p>Connecting learners with expert mentors to accelerate growth and skill development.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="learner.html">Learner Dashboard</a></li>
+                        <li><a href="mentor.html">Mentor Dashboard</a></li>
+                        <li><a href="#">Find a Mentor</a></li>
+                        <li><a href="#">Become a Mentor</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Learning Guides</a></li>
+                        <li><a href="#">Webinars</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> hello@skillbridge.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> San Francisco, CA</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Skill Bridge. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality for LEARNER dashboard only
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link, .sidebar-link');
+            const pageContents = document.querySelectorAll('.page-content');
+            
+            // Set initial active page
+            showPage('discover');
+            
+            // Add click event to all navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    
+                    // Update active states
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show the selected page
+                    showPage(page);
+                });
+            });
+            
+            // Function to show selected page
+            function showPage(pageId) {
+                pageContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                const targetPage = document.getElementById(`${pageId}-page`);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                }
+            }
+            
+            // Connection request buttons functionality
+            const acceptButtons = document.querySelectorAll('.btn-success');
+            const declineButtons = document.querySelectorAll('.btn-danger');
+            
+            acceptButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const mentorCard = this.closest('.connection-request');
+                    const mentorName = mentorCard.querySelector('h4').textContent;
+                    
+                    mentorCard.style.backgroundColor = '#e8f5e8';
+                    mentorCard.innerHTML = `
+                        <div class="mentor-header">
+                            <div class="mentor-avatar">${mentorName.split(' ').map(n => n[0]).join('')}</div>
+                            <div class="mentor-info">
+                                <h4>${mentorName}</h4>
+                                <p>Now connected!</p>
+                                <span class="request-status" style="background: #4caf50; color: white;">Connected</span>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary">Schedule Session</button>
+                            <button class="btn btn-primary">Send Message</button>
+                        </div>
+                    `;
+                    
+                    alert(`You are now connected with ${mentorName}!`);
+                });
+            });
+            
+            declineButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const mentorCard = this.closest('.connection-request');
+                    const mentorName = mentorCard.querySelector('h4').textContent;
+                    
+                    mentorCard.style.opacity = '0';
+                    setTimeout(() => {
+                        mentorCard.remove();
+                        alert(`You have declined the connection request from ${mentorName}.`);
+                    }, 300);
+                });
+            });
+
+            // Domain browser functionality
+            const domainFilters = document.querySelectorAll('.domain-filter');
+            const domainCards = document.querySelectorAll('.domain-card');
+            
+            domainFilters.forEach(filter => {
+                filter.addEventListener('click', function() {
+                    const domain = this.getAttribute('data-domain');
+                    
+                    // Update active filter
+                    domainFilters.forEach(f => f.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filter domain cards
+                    domainCards.forEach(card => {
+                        if (domain === 'all' || card.getAttribute('data-domain') === domain) {
+                            card.style.display = 'flex';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 10);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(10px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+            
+            // Domain card click functionality
+            domainCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const domainName = this.querySelector('.domain-name').textContent;
+                    const domain = this.getAttribute('data-domain');
+                    
+                    // Add ripple effect
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = event.clientX - rect.left - size/2;
+                    const y = event.clientY - rect.top - size/2;
+                    
+                    ripple.style.cssText = `
+                        position: absolute;
+                        border-radius: 50%;
+                        background: rgba(67, 97, 238, 0.3);
+                        transform: scale(0);
+                        animation: ripple 0.6s linear;
+                        width: ${size}px;
+                        height: ${size}px;
+                        left: ${x}px;
+                        top: ${y}px;
+                        pointer-events: none;
+                    `;
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                    
+                    // Show domain-specific mentors (you can implement this based on your needs)
+                    alert(`Showing mentors from: ${domainName}`);
+                    
+                    // Here you would typically filter the mentors grid based on the selected domain
+                    // For now, we'll just show a message
+                });
+            });
+            
+            // Add ripple animation if not already present
+            if (!document.querySelector('style[data-ripple]')) {
+                const rippleStyle = document.createElement('style');
+                rippleStyle.setAttribute('data-ripple', 'true');
+                rippleStyle.textContent = `
+                    @keyframes ripple {
+                        to {
+                            transform: scale(4);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(rippleStyle);
+            }
+        });
+    </script>
+</body>
+</html>

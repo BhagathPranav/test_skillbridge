@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mentor Dashboard</title>
+    <link rel="stylesheet" href="mentor-dashboard.css">
+</head>
+<body class="mentor-dashboard">
+    <div class="mentor-dashboard-container">
+        <!-- Navigation -->
+        <nav class="mentor-nav">
+            <h2>Mentor Dashboard</h2>
+            <div class="mentor-nav-items">
+                <div class="nav-item active">👤 Profile</div>
+                <div class="nav-item">📅 Calendar</div>
+                <div class="nav-item">💰 Earnings</div>
+                <div class="nav-item">⚙️ Settings</div>
+            </div>
+        </nav>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">24</div>
+                <div class="stat-label">Students</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">156</div>
+                <div class="stat-label">Sessions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4.9</div>
+                <div class="stat-label">Rating</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">$2,840</div>
+                <div class="stat-label">Earnings</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="dashboard-content">
+            <!-- Left Column -->
+            <div class="content-column">
+                <!-- Today's Sessions -->
+                <div class="content-section">
+                    <div class="section-header">
+                        <span>🗓️</span>
+                        <h3>Today's Sessions</h3>
+                    </div>
+                    <div class="session-item">
+                        <div>
+                            <div class="session-time">10:00 AM - 11:00 AM</div>
+                            <div class="session-student">With Sarah Johnson</div>
+                        </div>
+                        <div class="session-status status-confirmed">Confirmed</div>
+                    </div>
+                    <div class="session-item">
+                        <div>
+                            <div class="session-time">02:00 PM - 03:00 PM</div>
+                            <div class="session-student">With Mike Chen</div>
+                        </div>
+                        <div class="session-status status-pending">Pending</div>
+                    </div>
+                    <div class="session-item">
+                        <div>
+                            <div class="session-time">04:30 PM - 05:30 PM</div>
+                            <div class="session-student">With Emily Davis</div>
+                        </div>
+                        <div class="session-status status-confirmed">Confirmed</div>
+                    </div>
+                </div>
+
+                <!-- Student Progress -->
+                <div class="content-section">
+                    <div class="section-header">
+                        <span>🎯</span>
+                        <h3>Recent Student Progress</h3>
+                    </div>
+                    <div class="progress-item">
+                        <div class="student-avatar">SJ</div>
+                        <div class="progress-info">
+                            <div>Sarah Johnson - Python</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="student-avatar">MC</div>
+                        <div class="progress-info">
+                            <div>Mike Chen - Web Development</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="student-avatar">ED</div>
+                        <div class="progress-info">
+                            <div>Emily Davis - Data Science</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="content-column">
+                <!-- Recent Reviews -->
+                <div class="content-section">
+                    <div class="section-header">
+                        <span>💬</span>
+                        <h3>Recent Reviews</h3>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-stars">★★★★★</div>
+                        <div class="review-text">Amazing mentor! Explained complex concepts in a simple way.</div>
+                        <div class="review-student">- Sarah Johnson</div>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-stars">★★★★★</div>
+                        <div class="review-text">Very patient and knowledgeable. Highly recommended!</div>
+                        <div class="review-student">- Mike Chen</div>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-stars">★★★★☆</div>
+                        <div class="review-text">Great sessions, helped me overcome my learning blocks.</div>
+                        <div class="review-student">- Emily Davis</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

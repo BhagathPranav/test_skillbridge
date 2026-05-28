@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge - Mentor Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🎯</div>
+                <h2>SkillBridge</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>My Students</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Sessions</span>
+                    <span class="nav-badge">3</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
+                    <span class="nav-badge">5</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Resources</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">SC</div>
+                    <div class="user-info">
+                        <div class="user-name">Sarah Chen</div>
+                        <div class="user-status">🥇 Gold Mentor</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1>Welcome back, Sarah! 🌟</h1>
+                    <p>Ready to inspire your next student today?</p>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="icon-btn">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-dot"></span>
+                        </button>
+                        <button class="icon-btn">
+                            <i class="fas fa-envelope"></i>
+                            <span class="notification-count">5</span>
+                        </button>
+                    </div>
+                    <div class="user-menu">
+                        <div class="avatar">SC</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="totalStudents">12</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-trend">↑ 3 new</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="upcomingSessions">5</div>
+                        <div class="stat-label">Upcoming Sessions</div>
+                    </div>
+                    <div class="stat-trend">Today: 2</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-info">
+                        <div class="stat-number">4.9</div>
+                        <div class="stat-label">Average Rating</div>
+                    </div>
+                    <div class="stat-trend">47 reviews</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <div class="stat-number">$1,240</div>
+                        <div class="stat-label">Monthly Earnings</div>
+                    </div>
+                    <div class="stat-trend">↑ 15%</div>
+                </div>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="content-grid">
+                <!-- Left Column -->
+                <div class="content-column">
+                    <!-- LinkedIn Verification Card -->
+                    <div class="card verification-card">
+                        <div class="card-header">
+                            <h3>🔗 Profile Verification</h3>
+                            <div class="verification-badge verified">
+                                <i class="fas fa-check-circle"></i>
+                                Verified
+                            </div>
+                        </div>
+                        <div class="verification-content">
+                            <div class="trust-score">
+                                <div class="score-circle">
+                                    <div class="score-value">92%</div>
+                                    <div class="score-label">Trust Score</div>
+                                </div>
+                                <div class="trust-breakdown">
+                                    <div class="trust-item">
+                                        <i class="fas fa-check verified"></i>
+                                        <span>LinkedIn Connected</span>
+                                    </div>
+                                    <div class="trust-item">
+                                        <i class="fas fa-check verified"></i>
+                                        <span>5+ Years Experience</span>
+                                    </div>
+                                    <div class="trust-item">
+                                        <i class="fas fa-check verified"></i>
+                                        <span>Skill Endorsements</span>
+                                    </div>
+                                    <div class="trust-item">
+                                        <i class="fas fa-star"></i>
+                                        <span>Gold Mentor Level</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline view-linkedin">
+                                <i class="fab fa-linkedin"></i>
+                                View LinkedIn Profile
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- AI Matches -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>🎯 AI Recommended Matches</h3>
+                            <button class="btn btn-sm">View All</button>
+                        </div>
+                        <div class="matches-list" id="matchesList">
+                            <!-- Matches will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="content-column">
+                    <!-- Upcoming Sessions -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>📅 Upcoming Sessions</h3>
+                            <button class="btn btn-sm btn-primary">Schedule New</button>
+                        </div>
+                        <div class="sessions-list" id="sessionsList">
+                            <!-- Sessions will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>⚡ Quick Actions</h3>
+                        </div>
+                        <div class="actions-grid">
+                            <button class="action-btn">
+                                <div class="action-icon">📝</div>
+                                <span>Create Session Plan</span>
+                            </button>
+                            <button class="action-btn">
+                                <div class="action-icon">👥</div>
+                                <span>View All Students</span>
+                            </button>
+                            <button class="action-btn">
+                                <div class="action-icon">📊</div>
+                                <span>Progress Reports</span>
+                            </button>
+                            <button class="action-btn">
+                                <div class="action-icon">🎓</div>
+                                <span>Teaching Resources</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- LinkedIn Verification Modal -->
+    <div class="modal" id="linkedinModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🔗 Connect Your LinkedIn</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="verification-steps">
+                    <div class="step">
+                        <div class="step-icon">1</div>
+                        <div class="step-content">
+                            <h4>Verify Professional Identity</h4>
+                            <p>Connect your LinkedIn to prove your work experience</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">2</div>
+                        <div class="step-content">
+                            <h4>Import Skills & Experience</h4>
+                            <p>Automatically import your skills and work history</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">3</div>
+                        <div class="step-content">
+                            <h4>Build Trust with Students</h4>
+                            <p>Get more students with verified profile badge</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-linkedin">
+                    <i class="fab fa-linkedin"></i>
+                    Continue with LinkedIn
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="MentorSetup.js"></script>
+</body>
+</html>
